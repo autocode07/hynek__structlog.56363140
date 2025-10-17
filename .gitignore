@@ -1,0 +1,8 @@
+.coverage*
+.tox
+structlog.egg-info
+htmlcov
+dist
+docs/_build
+*.pyc
+.cache
