@@ -334,11 +334,11 @@ def add_log_level(logger, method_name, event_dict):
     """
     Add the log level to the event dict.
     """
-    if method_name == 'warn':
-        # The stdlib has an alias
-        method_name = 'warning'
-
-    event_dict['level'] = method_name
+    record = event_dict.get("_record")
+    if record is None:
+        event_dict["level"] = method_name
+    else:
+        event_dict["level"] = record.levelname.lower()
     return event_dict
 
 
