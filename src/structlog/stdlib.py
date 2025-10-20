@@ -30,15 +30,18 @@ class _FixedFindCallerLogger(logging.Logger):
         info is populated for wrapping stdlib.
         This logger gets set as the default one when using LoggerFactory.
         """
-        f, name = _find_first_app_frame_and_name(['logging'])
-        if PY3:
-            if stack_info:
-                sinfo = _format_stack(f)
+        f, name = _find_first_app_frame_and_name(None)
+        if f is not None:
+            filename = f.f_code.co_filename
+            lineno = f.f_lineno
+            funcname = f.f_code.co_name
+            if PY3 and stack_info:
+                sinfo = _format_stack(f) if stack_info else None
+                return filename, lineno, funcname, sinfo
             else:
-                sinfo = None
-            return f.f_code.co_filename, f.f_lineno, f.f_code.co_name, sinfo
+                return filename, lineno, funcname
         else:
-            return f.f_code.co_filename, f.f_lineno, f.f_code.co_name
+            return "(unknown file)", 0, "(unknown function)"
 
 
 class BoundLogger(BoundLoggerBase):
